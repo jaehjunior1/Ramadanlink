@@ -1,3 +1,4 @@
+
 package com.ramadanlink.ramadanlink.opportunity;
 
 import com.ramadanlink.ramadanlink.opportunity.dto.OpportunityRequest;
@@ -35,14 +36,14 @@ public class OpportunityController {
         return opportunityService.createOpportunity(userId, request);
     }
 
+    // Public: anyone can browse open opportunities
     @GetMapping
-    @PreAuthorize("hasAnyAuthority('ROLE_VOLUNTEER', 'ROLE_ORGANISATION')")
     public List<OpportunityResponse> getOpenOpportunities() {
         return opportunityService.getOpenOpportunities();
     }
 
+    // Public: anyone can view an opportunity
     @GetMapping("/{id}")
-    @PreAuthorize("hasAnyAuthority('ROLE_VOLUNTEER', 'ROLE_ORGANISATION')")
     public OpportunityResponse getOpportunity(@PathVariable Long id) {
         return opportunityService.getOpportunity(id);
     }
